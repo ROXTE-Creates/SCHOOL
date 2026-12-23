@@ -1,0 +1,1 @@
+export default {content:["./index.html","./src/**/*.{js,ts,jsx,tsx}"],theme:{extend:{fontFamily:{sans:["DM Sans","sans-serif"],display:["Plus Jakarta Sans","sans-serif"],mono:["DM Mono","monospace"]},colors:{navy:"#0B1220",panel:"#111C2E",line:"#25334A",mint:"#5EEAD4",violet:"#8B83FF"}}},plugins:[]};
