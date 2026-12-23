@@ -1,0 +1,11 @@
+rules_version = '2';
+service firebase.storage {
+ match /b/{bucket}/o {
+  function signed(){return request.auth != null;}
+  function admin(){return signed() && request.auth.token.role == 'admin';}
+  match /public/{path=**} { allow read: if true; allow create,update: if admin() && request.resource.size < 10 * 1024 * 1024; allow delete: if admin(); }
+  match /student-files/{uid}/{path=**} { allow read: if signed() && request.auth.uid == uid; allow create,update: if signed() && request.auth.uid == uid && request.resource.size < 10 * 1024 * 1024; allow delete: if signed() && request.auth.uid == uid; }
+  match /submissions/{uid}/{path=**} { allow read: if signed() && request.auth.uid == uid; allow create,update: if signed() && request.auth.uid == uid && request.resource.size < 20 * 1024 * 1024; allow delete: if signed() && request.auth.uid == uid; }
+  match /staff/{path=**} { allow read: if signed(); allow create,update: if admin() && request.resource.size < 20 * 1024 * 1024; allow delete: if admin(); }
+ }
+}
